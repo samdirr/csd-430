@@ -14,7 +14,7 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Reads movie primary keys and individual records through JDBC. */
+/** Reads and creates movie records through JDBC. Module 7.2 update: November 28, 2026. */
 public class MovieDatabaseBean implements Serializable {
     private static final long serialVersionUID = 1L;
     // Course credentials for a local MySQL instance only.
@@ -67,5 +67,85 @@ public class MovieDatabaseBean implements Serializable {
                 return movie;
             }
         }
+    }
+    /** Module 7.2: Return all six fields of every movie for the results table. */
+    public List<MovieBean> getAllMovies() throws SQLException {
+        List<MovieBean> movies = new ArrayList<>();
+        String sql = "SELECT movie_id, title, director, release_year, genre, "
+                + "runtime_minutes FROM sammoviesdata ORDER BY movie_id";
+        try (Connection connection = openConnection();
+             PreparedStatement statement = connection.prepareStatement(sql);
+             ResultSet results = statement.executeQuery()) {
+            while (results.next()) {
+                MovieBean movie = new MovieBean();
+                movie.setMovieId(results.getInt("movie_id"));
+                movie.setTitle(results.getString("title"));
+                movie.setDirector(results.getString("director"));
+                movie.setReleaseYear(results.getInt("release_year"));
+                movie.setGenre(results.getString("genre"));
+                movie.setRuntimeMinutes(results.getInt("runtime_minutes"));
+                movies.add(movie);
+            }
+        }
+        return movies;
+    }
+
+    /** Module 7.2: Validate input and assign the key only when inserting a movie.
+     * Existing coursework uses explicit IDs, so no table migration is required.
+     * The primary key prevents collisions; retry if another request takes our ID.
+     */
+    public int addMovie(String title, String director, int year, String genre,
+                        int runtime) throws SQLException {
+        title = requiredText(title, 150, "Title");
+        director = requiredText(director, 100, "Director");
+        genre = requiredText(genre, 50, "Genre");
+        if (year < 1888 || year > java.time.Year.now().getValue() + 5) {
+            throw new IllegalArgumentException("Enter a release year from 1888 through "
+                    + (java.time.Year.now().getValue() + 5) + ".");
+        }
+        if (runtime < 1 || runtime > 65535) {
+            throw new IllegalArgumentException("Runtime must be between 1 and 65535 minutes.");
+        }
+        String sql = "INSERT INTO sammoviesdata "
+                + "(movie_id, title, director, release_year, genre, runtime_minutes) "
+                + "VALUES (?, ?, ?, ?, ?, ?)";
+        try (Connection connection = openConnection()) {
+            for (int attempt = 0; attempt < 5; attempt++) {
+                long nextId;
+                try (PreparedStatement next = connection.prepareStatement(
+                        "SELECT COALESCE(MAX(movie_id), 0) + 1 FROM sammoviesdata");
+                     ResultSet result = next.executeQuery()) {
+                    result.next();
+                    nextId = result.getLong(1);
+                }
+                if (nextId > Integer.MAX_VALUE) {
+                    throw new SQLException("No more movie IDs are available.");
+                }
+                try (PreparedStatement statement = connection.prepareStatement(sql)) {
+                    statement.setInt(1, (int) nextId);
+                    statement.setString(2, title);
+                    statement.setString(3, director);
+                    statement.setInt(4, year);
+                    statement.setString(5, genre);
+                    statement.setInt(6, runtime);
+                    statement.executeUpdate();
+                    return (int) nextId;
+                } catch (SQLException exception) {
+                    // MySQL error 1062 means another insert already used this key.
+                    if (exception.getErrorCode() != 1062 || attempt == 4) {
+                        throw exception;
+                    }
+                }
+            }
+        }
+        throw new SQLException("Unable to allocate a movie ID.");
+    }
+
+    private String requiredText(String value, int maximum, String field) {
+        if (value == null || value.trim().isEmpty() || value.trim().length() > maximum) {
+            throw new IllegalArgumentException(field + " is required (maximum "
+                    + maximum + " characters).");
+        }
+        return value.trim();
     }
 }

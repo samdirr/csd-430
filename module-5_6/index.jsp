@@ -15,9 +15,11 @@ Source: Generated with assistance from OpenAI ChatGPT (https://chatgpt.com/).
 <body>
 <main>
     <h1>Movie Database</h1>
-    <p>Sam Dirr | CSD430 | Modules 5 and 6 | Project Part 1</p>
+    <p>Sam Dirr | CSD430 | Modules 5, 6, and 7 | Project Part 2</p>
     <p>Explore a movie collection using its unique record IDs. Each record contains
        a title, director, release year, genre, and runtime.</p>
+    <h2>CREATE Application — Assignment 7.2</h2>
+    <p><a class="button" href="create.jsp">Add a Movie / View All Movies</a></p>
     <h2>READ Application</h2>
     <p><a class="button" href="read.jsp">Find a Movie</a></p>
     <h2>Database Deliverables</h2>

@@ -63,3 +63,18 @@ Generated with assistance from OpenAI ChatGPT, November 22, 2026:
 https://chatgpt.com/
 Course context: Bellevue University Modules 5 and 6 CRUD examples.
 MySQL Connector/J is an Oracle dependency, not student-authored code.
+
+MODULE 7.2 UPDATE — November 28, 2026
+Project Part 2 continues in this same folder using CSD430.sammoviesdata.
+Open index.jsp and select Add a Movie / View All Movies.
+create.jsp accepts five fields, assigns a unique ID on submission, and displays
+all six columns for all movies. MovieDatabaseBean validates input and uses a
+prepared INSERT. Duplicate key collisions are retried. No schema change is needed.
+The original DatabaseSetup.java and SQL setup files are retained unchanged.
+After rebuilding, redeploy the updated folder and restart the application.
+Verify a valid movie is added, invalid input is rejected, and refreshing the
+results does not add another record. The existing Find a Movie page still works.
+Include the required screenshot document with name, date, and assignment number;
+confirm the overview's Java/JavaFX screenshot requirement with the instructor.
+Package only the required Modules 5–7 project deliverables after commit and push.
+Module 7 source assistance: OpenAI ChatGPT (https://chatgpt.com/).

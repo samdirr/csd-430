@@ -20,3 +20,9 @@ dt { font-weight: bold; }
 dd { margin: 0 0 10px; }
 .notice { padding: 15px; background: #fff3dd; border-left: 4px solid #956000; }
 @media (max-width: 650px) { main { margin: 12px; padding: 20px; } }
+
+/* Module 7.2: Labeled input fields wrap on smaller screens. */
+.movie-form { align-items: flex-end; }
+.movie-form .field { display: flex; flex-direction: column; flex: 1 1 240px; }
+input { box-sizing: border-box; width: 100%; font: inherit; padding: 9px; }
+input:focus-visible { outline: 3px solid #c66a00; outline-offset: 3px; }
