@@ -78,3 +78,19 @@ Include the required screenshot document with name, date, and assignment number;
 confirm the overview's Java/JavaFX screenshot requirement with the instructor.
 Package only the required Modules 5–7 project deliverables after commit and push.
 Module 7 source assistance: OpenAI ChatGPT (https://chatgpt.com/).
+
+MODULE 8.2 UPDATE — December 5, 2026
+Project Part 3 continues the same application and CSD430.sammoviesdata table.
+The detailed assignment specifies UPDATE despite its CREATE title.
+index.jsp links to update.jsp (ID dropdown), edit.jsp (five editable inputs and
+a fixed key), and updated.jsp (POST processing and the complete results table).
+Results headers show the actual SQL field types. HTML stays outside scriptlets.
+MovieDatabaseBean.updateMovie validates inputs and uses a prepared UPDATE.
+The chosen ID is stored in the session; submitted fields cannot change the key.
+A success redirect prevents refresh from repeating the update.
+Build with sh build.sh and redeploy the application to Tomcat.
+Test: select an ID, change a field, save, and verify all six displayed fields.
+Also check invalid numbers, blank text, missing IDs, and unchanged submissions.
+DatabaseSetup.java and the original SQL setup files are unchanged.
+Package only the required Modules 5–8 project files after commit and push.
+Source assistance: OpenAI ChatGPT (https://chatgpt.com/).

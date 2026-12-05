@@ -14,7 +14,7 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Reads and creates movie records through JDBC. Module 7.2 update: November 28, 2026. */
+/** Reads, creates, and updates movie records through JDBC. Module 8.2: December 5, 2026. */
 public class MovieDatabaseBean implements Serializable {
     private static final long serialVersionUID = 1L;
     // Course credentials for a local MySQL instance only.
@@ -139,6 +139,36 @@ public class MovieDatabaseBean implements Serializable {
             }
         }
         throw new SQLException("Unable to allocate a movie ID.");
+    }
+
+    /** Module 8.2: Update only the five editable fields; the primary key stays fixed. */
+    public boolean updateMovie(int movieId, String title, String director, int year,
+                               String genre, int runtime) throws SQLException {
+        if (movieId < 1) {
+            throw new IllegalArgumentException("Select a valid movie ID.");
+        }
+        title = requiredText(title, 150, "Title");
+        director = requiredText(director, 100, "Director");
+        genre = requiredText(genre, 50, "Genre");
+        if (year < 1888 || year > java.time.Year.now().getValue() + 5) {
+            throw new IllegalArgumentException("Enter a release year from 1888 through "
+                    + (java.time.Year.now().getValue() + 5) + ".");
+        }
+        if (runtime < 1 || runtime > 65535) {
+            throw new IllegalArgumentException("Runtime must be between 1 and 65535 minutes.");
+        }
+        String sql = "UPDATE sammoviesdata SET title = ?, director = ?, "
+                + "release_year = ?, genre = ?, runtime_minutes = ? WHERE movie_id = ?";
+        try (Connection connection = openConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setString(1, title);
+            statement.setString(2, director);
+            statement.setInt(3, year);
+            statement.setString(4, genre);
+            statement.setInt(5, runtime);
+            statement.setInt(6, movieId);
+            return statement.executeUpdate() == 1;
+        }
     }
 
     private String requiredText(String value, int maximum, String field) {
