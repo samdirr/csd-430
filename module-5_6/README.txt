@@ -94,3 +94,18 @@ Also check invalid numbers, blank text, missing IDs, and unchanged submissions.
 DatabaseSetup.java and the original SQL setup files are unchanged.
 Package only the required Modules 5–8 project files after commit and push.
 Source assistance: OpenAI ChatGPT (https://chatgpt.com/).
+
+MODULE 9.2 UPDATE — December 13, 2026
+Project Part 4 continues the same CSD430.sammoviesdata database and table.
+The detailed assignment specifies DELETE despite its CREATE title.
+Open index.jsp and select Delete a Movie / View All Movies.
+delete.jsp displays all six fields and a dropdown of every remaining primary key.
+POST submission calls MovieDatabaseBean.deleteMovie using a prepared DELETE.
+A session token protects the form; successful POST redirects to avoid resubmission.
+The table and dropdown reload after each deletion. When empty, all six headers
+remain and the dropdown and delete button are disabled. SQL errors are reported
+separately from an empty collection. No setup or population scripts are run.
+Build with sh build.sh, redeploy to Tomcat, and test with disposable records.
+Check repeated deletion, missing/invalid/stale keys, refresh, and the empty table.
+All prior READ, CREATE, and UPDATE source and database scripts remain included.
+Source assistance: OpenAI ChatGPT (https://chatgpt.com/).

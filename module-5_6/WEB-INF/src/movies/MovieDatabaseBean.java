@@ -14,7 +14,7 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Reads, creates, and updates movie records through JDBC. Module 8.2: December 5, 2026. */
+/** Provides movie CRUD operations through JDBC. Module 9.2: December 13, 2026. */
 public class MovieDatabaseBean implements Serializable {
     private static final long serialVersionUID = 1L;
     // Course credentials for a local MySQL instance only.
@@ -167,6 +167,19 @@ public class MovieDatabaseBean implements Serializable {
             statement.setString(4, genre);
             statement.setInt(5, runtime);
             statement.setInt(6, movieId);
+            return statement.executeUpdate() == 1;
+        }
+    }
+
+    /** Module 9.2: Delete only the selected primary key; report stale selections. */
+    public boolean deleteMovie(int movieId) throws SQLException {
+        if (movieId < 1) {
+            throw new IllegalArgumentException("Select a valid movie ID.");
+        }
+        try (Connection connection = openConnection();
+             PreparedStatement statement = connection.prepareStatement(
+                     "DELETE FROM sammoviesdata WHERE movie_id = ?")) {
+            statement.setInt(1, movieId);
             return statement.executeUpdate() == 1;
         }
     }
